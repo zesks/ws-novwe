@@ -1,0 +1,34 @@
+name: edc-site-novwe
+
+services:
+  edc-site-novwe:
+    build:
+      context: .
+    image: edc-site-novwe:20261205
+    container_name: edc-ds1825-site-novwe
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      edc-app:
+        aliases:
+          - edc-site-novwe
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      edc.node: ds1825
+      edc.stack: site-novwe
+      edc.domain: site
+      edc.kind: site
+      edc.exposure: public
+      edc.owner: WANG
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+
+networks:
+  edc-app:
+    external: true
