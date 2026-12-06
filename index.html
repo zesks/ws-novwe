@@ -545,6 +545,14 @@
       .acct-btn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 13px;min-height:38px;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;transition:border-color .15s,color .15s}
       .acct-btn svg{width:16px;height:16px;color:var(--primary);flex:none}
       .acct-btn:hover{border-color:var(--ink)}
+      .acct-btn-dev{background:var(--primary);border-color:var(--primary);color:#fff}
+      .acct-btn-dev svg{color:#fff}
+      .acct-btn-dev:hover{background:var(--primary-deep);border-color:var(--primary-deep)}
+      .signin-user{display:inline-flex;align-items:center;min-height:38px;padding:8px 6px;font-size:14px;font-weight:600;color:var(--body);white-space:nowrap}
+      .signin-user:hover{color:var(--primary);text-decoration:underline;text-underline-offset:3px}
+      @media (max-width:1320px){.signin-user{font-size:13.5px}}
+      @media (max-width:760px){.signin-user{display:none}}
+      @media (max-width:560px){.acct-btn-dev{display:none}}
       @media (max-width:1100px){
         .navlinks{display:none}
         .top-actions{margin-left:auto}
@@ -609,7 +617,8 @@
           <a href="#/security" data-nav="security"><span>Security</span></a>
         </nav>
         <div class="top-actions">
-          <a class="acct-btn" href="https://account.novwe.com/auth/login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg><span class="tl" data-tl="en">Sign in</span><span class="tl" data-tl="fr">Se connecter</span><span class="tl" data-tl="zh">登录</span></a>
+          <a class="signin-user" href="https://account.novwe.com/auth/login"><span class="tl" data-tl="en">User sign in</span><span class="tl" data-tl="fr">Connexion utilisateur</span><span class="tl" data-tl="zh">用户登录</span></a>
+          <a class="acct-btn acct-btn-dev" href="https://console.novwe.com/auth/login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span class="tl" data-tl="en">Developer sign in</span><span class="tl" data-tl="fr">Connexion développeur</span><span class="tl" data-tl="zh">开发者登录</span></a>
           <div class="lang-switch">
             <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-label="Language">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
@@ -647,7 +656,9 @@
       <a href="#/pricing" data-nav="pricing">Pricing</a>
       <a href="#/developers" data-nav="developers">开发者</a>
       <a href="#/security" data-nav="security">Security</a>
-      <a href="https://account.novwe.com"><span class="tl" data-tl="en">Go to your account</span><span class="tl" data-tl="fr">Aller à votre compte</span><span class="tl" data-tl="zh">前往用户中心</span></a>
+      <div class="mobile-group"><span class="tl" data-tl="en">Sign in</span><span class="tl" data-tl="fr">Se connecter</span><span class="tl" data-tl="zh">登录</span></div>
+      <a href="https://console.novwe.com/auth/login"><span class="tl" data-tl="en">Developer sign in</span><span class="tl" data-tl="fr">Connexion développeur</span><span class="tl" data-tl="zh">开发者登录</span></a>
+      <a href="https://account.novwe.com/auth/login"><span class="tl" data-tl="en">User sign in</span><span class="tl" data-tl="fr">Connexion utilisateur</span><span class="tl" data-tl="zh">用户登录</span></a>
       <a class="btn btn-primary" href="mailto:partners@novwe.com?subject=Novwe%20integration%20request" style="justify-content:center;color:#fff">申请接入</a>
     </div>
 
@@ -1366,7 +1377,7 @@
     <div class="kicker">Account · account.novwe.com</div>
     <h1><span class="tl" data-tl="en">The user's home across products</span><span class="tl" data-tl="fr">Le domicile de l'utilisateur entre les produits</span><span class="tl" data-tl="zh">用户跨产品的家</span></h1>
     <p><span class="tl" data-tl="en">account.novwe.com is where end users manage their profile, subscriptions, entitlements and referral balance — once, for every Novwe-powered product.</span><span class="tl" data-tl="fr">account.novwe.com est l'endroit où l'utilisateur final gère profil, abonnements, droits et solde de parrainage — une fois, pour tous les produits propulsés par Novwe.</span><span class="tl" data-tl="zh">account.novwe.com 是终端用户管理资料、订阅、权益与返佣余额的地方——一次管理，覆盖全部 Novwe 驱动的产品。</span></p>
-    <div class="hero-cta"><a class="btn btn-primary" href="https://account.novwe.com"><span class="tl" data-tl="en">Go to your account</span><span class="tl" data-tl="fr">Aller à votre compte</span><span class="tl" data-tl="zh">前往用户中心</span></a></div>
+    <div class="hero-cta"><a class="btn btn-primary" href="https://account.novwe.com/auth/login"><span class="tl" data-tl="en">Go to your account</span><span class="tl" data-tl="fr">Aller à votre compte</span><span class="tl" data-tl="zh">前往用户中心</span></a></div>
   </div></div>
   <section><div class="wrap"><div class="capgrid">
     <div class="cap"><h4><span class="tl" data-tl="en">Profile &amp; security</span><span class="tl" data-tl="fr">Profil et sécurité</span><span class="tl" data-tl="zh">资料与安全</span></h4><p><span class="tl" data-tl="en">One profile for the matrix, with formal channels for export and deletion requests.</span><span class="tl" data-tl="fr">Un profil pour la matrice, avec des voies officielles pour les demandes d'export et de suppression.</span><span class="tl" data-tl="zh">全矩阵一份资料，导出与删除请求有正式通道。</span></p></div>
@@ -1382,7 +1393,7 @@
     <div class="kicker">Console · console.novwe.com</div>
     <h1><span class="tl" data-tl="en">For site owners, not end users</span><span class="tl" data-tl="fr">Pour les exploitants, pas pour les utilisateurs finaux</span><span class="tl" data-tl="zh">给站长的，不是给终端用户的</span></h1>
     <p><span class="tl" data-tl="en">console.novwe.com is the operator surface: single-site owners manage one product; site-group owners manage a portfolio. The user surface and the operator surface are physically separate.</span><span class="tl" data-tl="fr">console.novwe.com est la surface exploitant : les propriétaires d'un site gèrent un produit ; les propriétaires de groupes gèrent un portefeuille. Surface utilisateur et surface exploitant sont physiquement séparées.</span><span class="tl" data-tl="zh">console.novwe.com 是运营面：单站站长管一个产品，站群所有者管一组站点。用户面与站长面物理隔离。</span></p>
-    <div class="hero-cta"><a class="btn btn-primary" href="https://console.novwe.com"><span class="tl" data-tl="en">Open the console</span><span class="tl" data-tl="fr">Ouvrir la console</span><span class="tl" data-tl="zh">打开控制台</span></a></div>
+    <div class="hero-cta"><a class="btn btn-primary" href="https://console.novwe.com/auth/login"><span class="tl" data-tl="en">Open the console</span><span class="tl" data-tl="fr">Ouvrir la console</span><span class="tl" data-tl="zh">打开控制台</span></a></div>
   </div></div>
   <section><div class="wrap"><div class="capgrid">
     <div class="cap"><h4><span class="tl" data-tl="en">Single-site owners</span><span class="tl" data-tl="fr">Propriétaires d'un site</span><span class="tl" data-tl="zh">单站站长</span></h4><p><span class="tl" data-tl="en">Registry data, plans, ledger view and referral settings for one product.</span><span class="tl" data-tl="fr">Données d'enregistrement, formules, vue du grand livre et réglages de parrainage pour un produit.</span><span class="tl" data-tl="zh">单个产品的登记资料、档位、账本视图与返佣设置。</span></p></div>
