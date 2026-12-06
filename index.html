@@ -69,7 +69,7 @@
       }
       .brand .mark::after{content:"";position:absolute;right:2px;bottom:2px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
       .brand small{font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--muted);display:block;line-height:1;margin-top:2px}
-      .navlinks{display:flex;gap:2px;margin-left:0}
+      .navlinks{display:flex;gap:2px;margin-left:auto}
       .navlinks a{
         padding:8px 10px;border-radius:9px;font-size:14.5px;font-weight:600;color:var(--body);
         min-height:40px;display:inline-flex;align-items:center;transition:color .15s,background .15s;
@@ -90,7 +90,7 @@
       .nav-drop-menu a:hover{background:var(--mist)}
       .mobile-group{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:14px 0 4px}
       .mobile-group:first-child{padding-top:4px}
-      .top-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+      .top-actions{margin-left:0;display:flex;align-items:center;gap:8px;flex:none}
       .btn{
         display:inline-flex;align-items:center;justify-content:center;gap:8px;
         font-size:15px;font-weight:700;border-radius:11px;padding:11px 20px;min-height:44px;
@@ -129,12 +129,12 @@
       .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fbfbF8 0%,var(--mist) 100%)}
       .hero-map{position:absolute;top:6px;right:-40px;width:760px;max-width:62vw;opacity:.9;pointer-events:none}
       .hero-in{position:relative;padding-top:84px}
-      .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:36px;align-items:start}
+      .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:36px;align-items:stretch}
       .hero-copy{max-width:640px;min-width:0}
-      .hero-side{min-width:0;padding-top:118px}
+      .hero-side{min-width:0;padding-top:118px;display:flex;flex-direction:column;justify-content:flex-end}
       .hero-side .endpoints{grid-template-columns:1fr 1fr;max-width:none;margin-top:0}
-      .hero-side .evidence{max-width:none;margin-top:16px}
-      .hero-side .hero-meta{margin-top:20px;gap:18px 22px}
+      .hero-side .hero-stats-band{margin-top:0;gap:14px 18px;width:100%}
+      .hero-side .hero-stats-band>div{min-width:0}
       @media (max-width:1020px){.hero-grid{grid-template-columns:1fr}.hero-side{padding-top:6px}.hero-side .endpoints{grid-template-columns:1fr 1fr}}
       @media (max-width:560px){.hero-side .endpoints{grid-template-columns:1fr}}
       .tag{
@@ -149,6 +149,8 @@
       .hero-meta{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
       .hero-meta div{font-size:13.5px;color:var(--muted)}
       .hero-meta b{display:block;font-size:19px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+      .hero-stats-band{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:28px}
+      @media (max-width:560px){.hero-stats-band{grid-template-columns:1fr;gap:14px}}
 
       /* ---------- console mockup ---------- */
       .console-zone{position:relative;padding:56px 0 84px}
@@ -530,6 +532,7 @@
         .suggest-btn{padding:7px 12px}
       }
       .endpoints{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px;max-width:960px}
+      .hero-in>.endpoints{max-width:none;margin-top:44px}
       .endpoint-card{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 15px;display:block;transition:border-color .15s,box-shadow .15s}
       .endpoint-card:hover{border-color:var(--primary-line);box-shadow:var(--shadow-md)}
       .endpoint-card .dom{font-family:var(--mono);font-size:13.5px;font-weight:600;color:var(--primary)}
@@ -544,6 +547,7 @@
       .acct-btn:hover{border-color:var(--ink)}
       @media (max-width:1100px){
         .navlinks{display:none}
+        .top-actions{margin-left:auto}
         .burger{display:grid}
         .top-actions .btn-ghost{display:none}
         .endpoints{grid-template-columns:1fr 1fr}
@@ -552,7 +556,7 @@
 
       @media (max-width:1320px){
         .topbar-in{gap:14px}
-        .navlinks{gap:0;margin-left:0}
+        .navlinks{gap:0}
         .navlinks a{padding:8px 8px;font-size:13.5px}
         .nav-drop-btn{padding:8px 8px;font-size:13.5px}
         .acct-btn{padding:8px 10px;font-size:13.5px}
@@ -667,22 +671,19 @@
             <p style="font-size:13px;color:var(--muted);margin-top:12px">发送至 partners@novwe.com · 2 个工作日内回复</p>
           </div>
           <aside class="hero-side">
-            <div class="endpoints">
-              <a class="endpoint-card" href="#/identity"><span class="dom">auth.novwe.com</span><span class="role"><span class="tl" data-tl="en">Identity · OIDC sign-in</span><span class="tl" data-tl="fr">Identité · connexion OIDC</span><span class="tl" data-tl="zh">统一身份 · OIDC 登录</span></span></a>
-              <a class="endpoint-card" href="#/account"><span class="dom">account.novwe.com</span><span class="role"><span class="tl" data-tl="en">User centre · end users</span><span class="tl" data-tl="fr">Centre utilisateur · utilisateurs finaux</span><span class="tl" data-tl="zh">用户中心 · 终端用户</span></span></a>
-              <a class="endpoint-card" href="#/console"><span class="dom">console.novwe.com</span><span class="role"><span class="tl" data-tl="en">Operator console · site owners</span><span class="tl" data-tl="fr">Console exploitant · propriétaires de sites</span><span class="tl" data-tl="zh">站长控制台 · 站长与站群</span></span></a>
-              <a class="endpoint-card" href="#/developers"><span class="dom">api.novwe.com</span><span class="role"><span class="tl" data-tl="en">Product APIs &amp; Webhooks</span><span class="tl" data-tl="fr">API produits et Webhooks</span><span class="tl" data-tl="zh">产品 API 与 Webhook</span></span></a>
-            </div>
-            <div class="evidence">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-              <span><b><span class="tl" data-tl="en">Production evidence:</span><span class="tl" data-tl="fr">Preuve de production :</span><span class="tl" data-tl="zh">生产实证：</span></b> <span class="tl" data-tl="en">payment Hub shadow run, 7 days, zero true differences (26 Nov – 2 Dec 2026) · ledger authority switched to the Billing Centre on 4 Dec 2026 · hosted checkout live 5 Dec 2026, 03:58.</span><span class="tl" data-tl="fr">double exécution du Hub de paiement, 7 jours, zéro écart réel (26 nov. – 2 déc. 2026) · autorité du grand livre transférée au centre de facturation le 4 déc. 2026 · caisse hébergée en ligne le 5 déc. 2026 à 03 h 58.</span><span class="tl" data-tl="zh">支付 Hub 影子双跑 7 天零真差异（2026-11-26 — 12-02）· 2026 年 12 月 4 日落账权威切换至计费中心 · 自有收银台 2026-12-05 03:58 上线生产。</span></span>
-            </div>
-            <div class="hero-meta">
+            <div class="hero-meta hero-stats-band">
               <div><b class="num">6 个</b>核心平台中心</div>
               <div><b class="num">21 项</b>接入数据标准</div>
               <div><b class="num">1 本</b>全平台权威账本</div>
             </div>
           </aside>
+          </div>
+
+          <div class="endpoints">
+            <a class="endpoint-card" href="#/identity"><span class="dom">auth.novwe.com</span><span class="role"><span class="tl" data-tl="en">Identity · OIDC sign-in</span><span class="tl" data-tl="fr">Identité · connexion OIDC</span><span class="tl" data-tl="zh">统一身份 · OIDC 登录</span></span></a>
+            <a class="endpoint-card" href="#/account"><span class="dom">account.novwe.com</span><span class="role"><span class="tl" data-tl="en">User centre · end users</span><span class="tl" data-tl="fr">Centre utilisateur · utilisateurs finaux</span><span class="tl" data-tl="zh">用户中心 · 终端用户</span></span></a>
+            <a class="endpoint-card" href="#/console"><span class="dom">console.novwe.com</span><span class="role"><span class="tl" data-tl="en">Operator console · site owners</span><span class="tl" data-tl="fr">Console exploitant · propriétaires de sites</span><span class="tl" data-tl="zh">站长控制台 · 站长与站群</span></span></a>
+            <a class="endpoint-card" href="#/developers"><span class="dom">api.novwe.com</span><span class="role"><span class="tl" data-tl="en">Product APIs &amp; Webhooks</span><span class="tl" data-tl="fr">API produits et Webhooks</span><span class="tl" data-tl="zh">产品 API 与 Webhook</span></span></a>
           </div>
 
           <!-- console mockup -->
