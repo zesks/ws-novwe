@@ -54,7 +54,8 @@
         border-bottom:1px solid var(--line);
       }
       .topbar-in{display:flex;align-items:center;gap:20px;height:68px}
-      .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--ink);min-height:44px}
+      .brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:44px}
+      .brand .brand-word{height:29px;width:auto;display:block}
       .brand .mark{
         width:32px;height:32px;border-radius:9px;background:var(--ink);color:#fff;
         display:grid;place-items:center;font-size:15px;font-weight:800;position:relative;flex:none;line-height:1;
@@ -434,6 +435,7 @@
       footer{background:var(--ink);color:#a7b2c9}
       .foot-in{padding:64px 0 34px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1.1fr;gap:32px}
       .foot-brand{color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;gap:10px}
+      .foot-brand .foot-mark{width:30px;height:30px;border-radius:9px;display:block;flex:none}
       .foot-brand .mark{width:30px;height:30px;border-radius:9px;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:16px;position:relative}
       .foot-brand .mark::after{content:"";position:absolute;right:2px;bottom:2px;width:8px;height:8px;border-radius:50%;background:var(--orange)}
       footer p{font-size:14px;margin-top:14px;max-width:26em}
@@ -593,8 +595,8 @@
 <header class="topbar">
       <div class="wrap topbar-in">
         <a class="brand" href="#/home" data-nav="home" aria-label="Novwe 首页">
-          <span class="mark">N</span>
-          <span>Novwe<small>PLATFORM</small></span>
+          <img class="brand-word" src="/brand/logo.png" alt="Novwe" width="114" height="29" />
+          <small>PLATFORM</small>
         </a>
         <nav class="navlinks" aria-label="Main">
           <a href="#/home" data-nav="home"><span>首页</span></a>
@@ -708,7 +710,7 @@ applicable Canadian and Québec privacy law (including Law 25).</p>
       <div class="wrap">
         <div class="foot-in">
           <div>
-            <div class="foot-brand"><span class="mark">N</span>Novwe</div>
+            <div class="foot-brand"><img class="foot-mark" src="/brand/mark.png" alt="" />Novwe</div>
             <p>统一账户与商业化平台。一个账户，连接整个产品矩阵；一本账本，记清每一笔钱。</p>
           </div>
           <div class="foot-col">
