@@ -33,8 +33,11 @@ services:
       retries: 3
     logging:
       driver: json-file
-      options: {max-size: "10m", max-file: "3"}
-
+      options:
+        max-size: "10m"
+        max-file: "3"
+        mode: non-blocking
+        max-buffer-size: "4m"
 networks:
   edc-app:
     external: true
